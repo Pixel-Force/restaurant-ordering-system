@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Ordering System by Pixel Force — Your Restaurant. Your Customers. Your Orders.</title>
+<meta name="description" content="Accept online orders, manage your kitchen, coordinate deliveries and build customer loyalty — all from one powerful restaurant ordering and management platform by Pixel Force.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123D32;--green2:#0C2B23;--cream:#FAF7F0;--orange:#FF783F;--charcoal:#171A19;--muted:#5C6B64;--line:#E7E0D2;--card:#fff;--radius:22px;--shadow:0 24px 60px rgba(18,61,50,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Manrope,sans-serif;line-height:1.08;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:#fff;font-weight:800;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;font-size:1rem;transition:.2s;box-shadow:0 12px 28px rgba(255,120,63,.35)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.light{background:#fff;color:var(--green);box-shadow:none}
+.eyebrow{display:inline-block;background:#FFE9DD;color:#C74E1B;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem .9rem;border-radius:999px;margin-bottom:1rem}
+section{padding:6rem 0}
+.sec-head{max-width:760px;margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1rem}
+.sec-head p{color:var(--muted);font-size:1.12rem}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.12rem;color:var(--green)}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;flex:none}
+.logo small{display:block;font-family:Manrope;font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;font-weight:700;color:var(--green)}
+.nav-links a:hover{color:var(--orange)}
+.nav .btn{padding:.7rem 1.3rem}
+.burger-btn{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+@media(max-width:900px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.burger-btn{display:block}.nav .btn{display:none}}
+/* Hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,#FFE3D3,transparent 60%),linear-gradient(180deg,#FFFDF8,var(--cream));padding:5rem 0 6rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);color:var(--green);margin-bottom:1.3rem}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{font-size:1.22rem;color:var(--muted);max-width:560px;margin-bottom:2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.hero-points{display:flex;gap:1.6rem;flex-wrap:wrap;font-weight:700;color:var(--green);font-size:.95rem}
+.hero-points span{display:flex;align-items:center;gap:.45rem}
+.hero-visual{position:relative}
+.hero-visual .main-img{border-radius:28px;height:560px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+.float-card{position:absolute;background:rgba(255,255,255,.96);border-radius:18px;box-shadow:var(--shadow);padding:.9rem 1.1rem;display:flex;gap:.8rem;align-items:center;max-width:290px}
+.float-card b{font-size:.95rem;color:var(--green);display:block;line-height:1.3}
+.float-card small{color:var(--muted);font-weight:600}
+.float-card .dot{width:40px;height:40px;border-radius:12px;background:#E4F2EC;display:grid;place-items:center;flex:none}
+.fc1{top:26px;left:-26px}.fc2{bottom:96px;right:-18px}.fc3{bottom:22px;left:26px}
+.demo-tag{font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#FFE9DD;color:#C74E1B;border-radius:999px;padding:.15rem .55rem}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-visual .main-img{height:420px}.fc1{left:10px}.fc2{right:10px}}
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;transition:.2s}
+.fcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.fcard .icon{width:52px;height:52px;border-radius:15px;background:#E4F2EC;display:grid;place-items:center;margin-bottom:1.1rem}
+.fcard h3{font-size:1.12rem;color:var(--green);margin-bottom:.5rem}
+.fcard p{color:var(--muted);font-size:.96rem;margin-bottom:.9rem}
+.fcard a{font-weight:800;color:var(--orange);font-size:.92rem}
+/* Storefront dark */
+.dark{background:var(--green);color:#fff;border-radius:0}
+.dark .sec-head p{color:#C9DCD2}
+.store-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;margin:2rem 0}
+.checklist li{list-style:none;display:flex;gap:.6rem;align-items:center;font-weight:700}
+.check{width:26px;height:26px;flex:none;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.dish-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.dish-card{background:#fff;color:var(--charcoal);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.dish-card img{height:270px;width:100%;object-fit:cover}
+.dish-card .dc-body{padding:1rem 1.1rem 1.2rem}
+.dish-card h3{font-size:1.02rem}
+.dish-card .price{color:var(--orange);font-weight:800}
+@media(max-width:980px){.store-grid{grid-template-columns:1fr}.dish-card img{height:200px}}
+@media(max-width:560px){.dish-row{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}}
+/* Demo menu + cart */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{border:2px solid var(--line);background:#fff;color:var(--green);font-weight:800;padding:.55rem 1.2rem;border-radius:999px;cursor:pointer;font-family:inherit}
+.filter-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.menu-layout{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mcard img{height:170px;width:100%;object-fit:cover}
+.mcard .mc-body{padding:1.1rem}
+.mcard h3{font-size:1.05rem;color:var(--green)}
+.mcard p{color:var(--muted);font-size:.9rem;margin:.35rem 0 .8rem}
+.mcard .row{display:flex;justify-content:space-between;align-items:center}
+.mcard .price{font-weight:800;color:var(--orange);font-size:1.05rem}
+.add-btn{background:var(--green);color:#fff;border:0;font-weight:800;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit}
+.add-btn:hover{background:var(--orange)}
+.cart{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;position:sticky;top:96px;box-shadow:var(--shadow)}
+.cart h3{color:var(--green);font-size:1.25rem;margin-bottom:1rem}
+.cart-item{display:flex;justify-content:space-between;gap:.7rem;padding:.7rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.qty{display:inline-flex;align-items:center;gap:.5rem}
+.qty button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800;line-height:1}
+.cart-empty{color:var(--muted);text-align:center;padding:1.4rem 0}
+.promo-row{display:flex;gap:.5rem;margin:1rem 0}
+.promo-row input{flex:1;border:2px solid var(--line);border-radius:12px;padding:.65rem .9rem;font-family:inherit;min-width:0}
+.promo-row button{background:var(--green);color:#fff;border:0;border-radius:12px;padding:.65rem 1.1rem;font-weight:800;cursor:pointer;font-family:inherit}
+.promo-msg{font-size:.88rem;font-weight:700;min-height:1.2em}
+.totals{margin:1rem 0;font-size:.97rem}
+.totals div{display:flex;justify-content:space-between;padding:.3rem 0;color:var(--muted);font-weight:600}
+.totals .grand{color:var(--green);font-weight:800;font-size:1.15rem;border-top:2px solid var(--line);margin-top:.5rem;padding-top:.7rem}
+.cart .btn{width:100%;justify-content:center}
+.order-confirmed{display:none;background:#E4F2EC;border-radius:16px;padding:1.2rem;margin-top:1rem}
+.order-confirmed.show{display:block}
+.order-confirmed h4{color:var(--green);font-family:"Plus Jakarta Sans";margin-bottom:.8rem}
+.timeline{list-style:none}
+.timeline li{display:flex;gap:.7rem;align-items:center;padding:.32rem 0;font-weight:700;color:var(--muted);font-size:.93rem}
+.timeline .tdot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #B9CFC2;flex:none}
+.timeline li.done{color:var(--green)}
+.timeline li.done .tdot{background:var(--orange);border-color:var(--orange)}
+@media(max-width:980px){.menu-layout{grid-template-columns:1fr}.cart{position:static}}
+/* Operations */
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+.opcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.opcard img{height:210px;width:100%;object-fit:cover}
+.opcard .oc-body{padding:1.5rem}
+.opcard h3{color:var(--green);margin-bottom:.5rem}
+.opcard p{color:var(--muted);font-size:.96rem}
+/* Dining banner */
+.banner{position:relative;min-height:560px;display:flex;align-items:center;padding:0}
+.banner img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,43,35,.88) 0%,rgba(12,43,35,.55) 55%,rgba(12,43,35,.12) 100%)}
+.banner .wrap{position:relative;z-index:2;display:flex;align-items:center;min-height:560px}
+.banner-text{max-width:640px;color:#fff}
+.banner-text h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-bottom:1.1rem}
+.banner-text p{font-size:1.15rem;color:#E3EEE7}
+/* QR */
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.qr-grid img{border-radius:26px;height:480px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+.steps{display:grid;gap:1.1rem;margin-top:1.6rem}
+.step{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem}
+.step .num{width:42px;height:42px;flex:none;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-family:"Plus Jakarta Sans"}
+.step h3{font-size:1.05rem;color:var(--green)}
+.step p{color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.qr-grid{grid-template-columns:1fr}.qr-grid img{height:340px}}
+/* Pricing */
+.toggle{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:.3rem;margin-bottom:2.6rem}
+.toggle button{border:0;background:transparent;font-family:inherit;font-weight:800;padding:.6rem 1.5rem;border-radius:999px;cursor:pointer;color:var(--muted)}
+.toggle button.active{background:var(--green);color:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:stretch}
+.pcard{background:#fff;border:2px solid var(--line);border-radius:26px;padding:2.2rem;display:flex;flex-direction:column}
+.pcard.popular{background:var(--green);color:#fff;border-color:var(--green);box-shadow:var(--shadow)}
+.pcard h3{font-size:1.3rem;margin-bottom:.4rem}
+.pcard .p-price{font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.55rem;color:var(--orange);margin:.8rem 0 .2rem}
+.pcard .p-note{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+.pcard.popular .p-note{color:#C9DCD2}
+.pcard ul{list-style:none;display:grid;gap:.65rem;margin-bottom:2rem;font-weight:600;font-size:.96rem}
+.pcard li{display:flex;gap:.6rem;align-items:flex-start}
+.pcard .btn{margin-top:auto;justify-content:center}
+.pop-tag{align-self:flex-start;background:var(--orange);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr}}
+/* FAQ */
+.faq{max-width:820px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:.9rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font-family:"Plus Jakarta Sans";font-weight:700;font-size:1.05rem;color:var(--green);padding:1.3rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-a{display:none;padding:0 1.5rem 1.4rem;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+.faq-q .chev{transition:.2s;flex:none}
+.faq-item.open .chev{transform:rotate(180deg)}
+/* Final CTA + footer */
+.final-cta{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;text-align:center;border-radius:36px;padding:4.5rem 2rem}
+.final-cta h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:760px;margin:0 auto 1.2rem}
+.final-cta p{color:#C9DCD2;max-width:600px;margin:0 auto 2.2rem;font-size:1.1rem}
+.final-cta .hero-cta{justify-content:center;margin:0}
+footer{background:var(--charcoal);color:#C9CFCB;padding:4.5rem 0 2rem;margin-top:6rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+footer h4{color:#fff;font-family:"Plus Jakarta Sans";margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid #2C3230;padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}section{padding:4rem 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Restaurant Ordering System by Pixel Force">
+      <span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF783F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+      <span>Restaurant Ordering System<small>by Pixel Force</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#product">Product</a>
+      <a href="#features">Features</a>
+      <a href="#storefront">Storefront</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20I%20want%20a%20free%20demo%20of%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Get a Free Demo</a>
+    <button class="burger-btn" id="burgerBtn" aria-label="Open menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero" id="product">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Restaurant Ordering &amp; Management</span>
+      <h1>Your Restaurant. Your Customers. Your Orders. <em>One Powerful Platform.</em></h1>
+      <p class="lead">Everything you need to grow your restaurant business. Accept online orders, manage your kitchen, coordinate deliveries, and build customer loyalty — all from one powerful platform.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20I%20want%20to%20start%20with%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Start Free</a>
+        <a class="btn ghost" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20please%20book%20a%20demo%20of%20the%20Restaurant%20Ordering%20System%20for%20my%20restaurant." target="_blank" rel="noopener">Book a Demo</a>
+      </div>
+      <div class="hero-points">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF783F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>0% marketplace commission</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF783F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your own branded storefront</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF783F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kitchen, POS &amp; delivery included</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="main-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Warm premium restaurant interior with guests dining">
+      <div class="float-card fc1">
+        <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <span><b>New order received</b><small>2 × Ember Smash Burger · PKR 2,900</small></span>
+        <span class="demo-tag">Demo</span>
+      </div>
+      <div class="float-card fc2">
+        <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+        <span><b>Kitchen: Preparing</b><small>Order #1042 · ready in 12 min</small></span>
+        <span class="demo-tag">Demo</span>
+      </div>
+      <div class="float-card fc3">
+        <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <span><b>Driver on the way</b><small>Arriving in 8 minutes</small></span>
+        <span class="demo-tag">Demo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">One platform</span>
+      <h2>Everything your restaurant runs on</h2>
+      <p>Ordering, kitchen, counter, delivery and marketing — connected in one system, so every order flows from the customer's phone to the kitchen pass to the rider without phone calls or paper slips.</p>
+    </div>
+    <div class="features-grid" id="featuresGrid"></div>
+  </div>
+</section>
+
+<!-- STOREFRONT -->
+<section class="dark" id="storefront">
+  <div class="wrap store-grid">
+    <div>
+      <span class="eyebrow">Online ordering</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1rem">Your own ordering storefront, not a marketplace listing</h2>
+      <p style="color:#C9DCD2;font-size:1.12rem">Delivery and pickup, scheduled orders, customisable menus with modifiers, guest checkout, customer accounts with loyalty points, and a live tracking timeline for every order.</p>
+      <ul class="checklist">
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Delivery &amp; pickup</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Scheduled orders</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Product modifiers</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Guest checkout</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Promo codes &amp; tips</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Live order tracking</li>
+      </ul>
+      <a class="btn" href="#demo-menu">Open the demo storefront
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="dish-row">
+      <article class="dish-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop" alt="Ember Smash Burger with melted cheese">
+        <div class="dc-body"><h3>Ember Smash Burger</h3><span class="price">PKR 1,450</span></div>
+      </article>
+      <article class="dish-card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" alt="Wood-Fired Margherita pizza with basil">
+        <div class="dc-body"><h3>Wood-Fired Margherita</h3><span class="price">PKR 1,650</span></div>
+      </article>
+      <article class="dish-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Rainbow Buddha Bowl with fresh vegetables">
+        <div class="dc-body"><h3>Rainbow Buddha Bowl</h3><span class="price">PKR 1,250</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO MENU + CART -->
+<section id="demo-menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Try it live</span>
+      <h2>Demo menu — place a test order</h2>
+      <p>This is a working front-end demo. Add dishes, apply promo code <strong>WELCOME15</strong> for 15% off, and check out with cash on delivery to see the tracking timeline. No real order is sent.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="All">All</button>
+      <button class="filter-btn" data-filter="Burgers">Burgers</button>
+      <button class="filter-btn" data-filter="Pizza">Pizza</button>
+      <button class="filter-btn" data-filter="Healthy">Healthy</button>
+      <button class="filter-btn" data-filter="Desserts">Desserts</button>
+      <button class="filter-btn" data-filter="Drinks">Drinks</button>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-grid" id="menuGrid"></div>
+      <aside class="cart" aria-label="Demo cart">
+        <h3>Your cart <span class="demo-tag">Demo</span></h3>
+        <div id="cartItems"><p class="cart-empty">Your cart is empty.<br>Add a dish to get started.</p></div>
+        <div class="promo-row">
+          <input id="promoInput" type="text" placeholder="Promo code (try WELCOME15)" aria-label="Promo code">
+          <button id="promoBtn" type="button">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg"></p>
+        <div class="totals">
+          <div><span>Subtotal</span><span id="subTotal">PKR 0</span></div>
+          <div id="discountRow" style="display:none"><span>Discount (WELCOME15)</span><span id="discountVal">− PKR 0</span></div>
+          <div><span>Delivery fee</span><span id="deliveryVal">PKR 0</span></div>
+          <div class="grand"><span>Total</span><span id="grandTotal">PKR 0</span></div>
+        </div>
+        <button class="btn" id="checkoutBtn" type="button">Checkout · Cash on Delivery</button>
+        <div class="order-confirmed" id="orderConfirmed">
+          <h4>Order confirmed (demo)</h4>
+          <ul class="timeline" id="timeline">
+            <li class="done"><span class="tdot"></span>Order received</li>
+            <li><span class="tdot"></span>Confirmed</li>
+            <li><span class="tdot"></span>Preparing</li>
+            <li><span class="tdot"></span>Out for delivery</li>
+            <li><span class="tdot"></span>Delivered</li>
+          </ul>
+          <p style="font-size:.88rem;color:var(--muted);margin-top:.7rem">In the full platform this timeline updates live as the kitchen and driver move your order.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Operations</span>
+      <h2>Front of house, kitchen and road — in sync</h2>
+      <p>Every channel feeds one order queue. Accept in the dashboard, fire to the kitchen display, assign a driver, and watch it all update in real time.</p>
+    </div>
+    <div class="ops-grid">
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Restaurant analytics dashboard on a laptop">
+        <div class="oc-body"><h3>Owner dashboard &amp; analytics</h3><p>Today's sales, orders, average order value, popular dishes and revenue charts — computed from your real orders, with date filters and CSV export.</p></div>
+      </article>
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=1200&auto=format&fit=crop" alt="Chef plating a dish at the kitchen pass">
+        <div class="oc-body"><h3>Kitchen Display System</h3><p>Large readable tickets with timers, allergy warnings and station filtering. New → Accepted → Preparing → Ready, synced with the dashboard.</p></div>
+      </article>
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop" alt="Customer paying by card at the counter">
+        <div class="oc-body"><h3>Point of Sale</h3><p>Touch-friendly counter ordering for dine-in, takeaway and delivery, with split payments, discounts, tax and receipt printing.</p></div>
+      </article>
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=1200&auto=format&fit=crop" alt="Delivery rider with food delivery bag">
+        <div class="oc-body"><h3>Driver management</h3><p>Assign deliveries, track status, confirm pickup and drop-off, record cash collected and see driver earnings — from a mobile-first view.</p></div>
+      </article>
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop" alt="Guests ordering at a restaurant table">
+        <div class="oc-body"><h3>QR table ordering</h3><p>A unique QR code per table. Guests scan, browse, customise and order another round — no app install, no waiting for a waiter.</p></div>
+      </article>
+      <article class="opcard">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop" alt="Customer ordering food on a smartphone">
+        <div class="oc-body"><h3>Branded mobile ordering</h3><p>Your menu, your colours, your customers. Saved addresses, favourites, one-tap reorder and loyalty points in every account.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DINING BANNER -->
+<div class="banner">
+  <img class="bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop" alt="Elegant restaurant dining room in the evening">
+  <div class="overlay"></div>
+  <div class="wrap">
+    <div class="banner-text">
+      <h2>Built for the dining room, the kitchen pass and the road</h2>
+      <p>Reservations, waitlists, reviews, staff roles, inventory with low-stock alerts and end-of-day reports — the unglamorous work, handled.</p>
+    </div>
+  </div>
+</div>
+
+<!-- QR ORDERING -->
+<section>
+  <div class="wrap qr-grid">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="Restaurant table set for guests with plated dishes">
+    <div>
+      <span class="eyebrow">QR ordering</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3rem);color:var(--green);margin-bottom:1rem">Scan. Order. Pay. From the table.</h2>
+      <p style="color:var(--muted);font-size:1.1rem">Print a table-tent QR card for every table. Orders land straight in the kitchen tagged with the table number.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Scan the table QR code</h3><p>The digital menu opens instantly in the phone browser — nothing to install.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Browse &amp; customise</h3><p>Photos, dietary labels, allergens, sizes, extras and cooking instructions.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Order &amp; pay at the table</h3><p>Pay online or at the counter, split the bill between guests, and add another round to the same table order.</p></div></div>
+        <div class="step"><span class="num">4</span><div><h3>Request assistance anytime</h3><p>One tap calls a server to the table while the kitchen keeps cooking.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Plans that grow with your restaurant</h2>
+      <p>Transparent packages with no per-order marketplace commission. Message us on WhatsApp for current pricing for your city and outlet count.</p>
+    </div>
+    <div class="toggle" role="tablist" aria-label="Billing period">
+      <button id="toggleMonthly" class="active" type="button">Monthly</button>
+      <button id="toggleYearly" type="button">Yearly</button>
+    </div>
+    <div class="pricing-grid">
+      <article class="pcard">
+        <h3>Starter</h3>
+        <p>For a single outlet getting online.</p>
+        <div class="p-price">Contact for pricing</div>
+        <p class="p-note bill-note">Billed monthly · cancel anytime</p>
+        <ul>
+          <li>✓ Branded ordering storefront</li>
+          <li>✓ Digital menu &amp; modifiers</li>
+          <li>✓ QR table ordering</li>
+          <li>✓ Order management dashboard</li>
+          <li>✓ Cash on delivery &amp; pickup</li>
+          <li>✓ Email support</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20please%20share%20Starter%20plan%20pricing%20for%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+      <article class="pcard popular">
+        <span class="pop-tag">Most popular</span>
+        <h3>Professional</h3>
+        <p>For busy restaurants that deliver.</p>
+        <div class="p-price">Contact for pricing</div>
+        <p class="p-note bill-note">Billed monthly · cancel anytime</p>
+        <ul>
+          <li>✓ Everything in Starter</li>
+          <li>✓ Kitchen Display System</li>
+          <li>✓ POS for counter &amp; dine-in</li>
+          <li>✓ Delivery &amp; driver management</li>
+          <li>✓ Loyalty, promos &amp; gift cards</li>
+          <li>✓ Analytics &amp; reports</li>
+          <li>✓ Priority support</li>
+        </ul>
+        <a class="btn" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20please%20share%20Professional%20plan%20pricing%20for%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+      <article class="pcard">
+        <h3>Enterprise</h3>
+        <p>For groups, chains &amp; cloud kitchens.</p>
+        <div class="p-price">Contact for pricing</div>
+        <p class="p-note bill-note">Billed monthly · cancel anytime</p>
+        <ul>
+          <li>✓ Everything in Professional</li>
+          <li>✓ Multi-location management</li>
+          <li>✓ Central menu &amp; branch permissions</li>
+          <li>✓ Inventory &amp; recipe costing</li>
+          <li>✓ API, webhooks &amp; integrations</li>
+          <li>✓ Dedicated account manager</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20please%20share%20Enterprise%20plan%20pricing%20for%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="wrap">
+  <div class="final-cta">
+    <h2>Ready to Take Control of Your Restaurant Business?</h2>
+    <p>See your own menu running on the platform before you pay. Message Pixel Force on WhatsApp and we will set up a free demo for your restaurant.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20I%20want%20to%20start%20free%20with%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Start Free Today</a>
+      <a class="btn light" href="https://wa.me/923204783912?text=Assalam-o-Alaikum%2C%20please%20schedule%20a%20demo%20of%20the%20Restaurant%20Ordering%20System." target="_blank" rel="noopener">Schedule a Demo</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Restaurant Ordering System</h4>
+        <p>By Pixel Force — premium websites and ordering systems for restaurants, cafes and cloud kitchens.</p>
+        <p style="margin-top:1rem">WhatsApp: <a href="https://wa.me/923204783912" target="_blank" rel="noopener" style="color:#fff;font-weight:800">+92 320 4783912</a></p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#product">Overview</a></li>
+          <li><a href="#storefront">Ordering storefront</a></li>
+          <li><a href="#demo-menu">Demo menu</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Features</h4>
+        <ul>
+          <li><a href="#features">Kitchen display</a></li>
+          <li><a href="#features">QR ordering</a></li>
+          <li><a href="#features">POS &amp; delivery</a></li>
+          <li><a href="#features">Loyalty &amp; marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://wa.me/923204783912" target="_blank" rel="noopener">Contact on WhatsApp</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pixel Force. All rights reserved.</span>
+      <span>Demo dishes and prices shown are sample content.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const WA = "https://wa.me/923204783912";
+const icon = (paths) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const features = [
+  ["Online Ordering","Take direct delivery and pickup orders from your own website — no marketplace commission.",'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
+  ["Restaurant Website Builder","A premium branded website with your menu, photos, hours and offers — ready to share.",'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'],
+  ["Branded Mobile Ordering","A fast mobile ordering experience with saved addresses, favourites and one-tap reorder.",'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/>'],
+  ["QR Code Ordering","Unique QR code per table for scan-to-order dining, split bills and extra rounds.",'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>'],
+  ["Kitchen Display System","Live tickets with timers, stations and allergy flags, synced with every order channel.",'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'],
+  ["Order Management","Accept, prepare, dispatch and complete orders from one real-time queue with alerts.",'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'],
+  ["Delivery Management","Zones, distance-based fees, driver assignment and live delivery status for customers.",'<path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'],
+  ["Restaurant POS","Touch-friendly counter billing for dine-in, takeaway and delivery with split payments.",'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+  ["Menu Management","Categories, photos, variations, modifiers, allergens and sold-out switches in seconds.",'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+  ["Customer CRM","Profiles, order history, lifetime spend and segments — your customers stay yours.",'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+  ["Loyalty Programs","Points, rewards, gift cards and referral offers that bring guests back.",'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'],
+  ["Marketing Automation","Promo codes, first-order offers, abandoned-cart recovery and campaign messages.",'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'],
+  ["Analytics & Reports","Sales, product performance, retention and tax reports with CSV export.",'<path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/>'],
+  ["Multi-location Management","Branches under one business with central control and branch-level permissions.",'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'],
+  ["AI Restaurant Assistant","Menu descriptions, translations and sales insights — connected to real services or clearly marked.",'<path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.5 4 5a8 8 0 1 1-16 0c0-2.5 1.5-4.5 4-5a4 4 0 0 1 4-4z"/><path d="M9 21h6"/>']
+];
+document.getElementById("featuresGrid").innerHTML = features.map(f =>
+  `<article class="fcard"><div class="icon">${icon(f[2])}</div><h3>${f[0]}</h3><p>${f[1]}</p><a href="${WA}?text=${encodeURIComponent("Assalam-o-Alaikum, tell me more about " + f[0] + " in the Restaurant Ordering System.")}" target="_blank" rel="noopener">Learn more →</a></article>`
+).join("");
+
+const U = (id) => `https://images.unsplash.com/${id}?q=80&w=1200&auto=format&fit=crop`;
+const menu = [
+  {id:1,name:"Ember Smash Burger",cat:"Burgers",price:1450,desc:"Double-smashed beef, aged cheddar, house sauce, brioche bun.",img:U("photo-1568901346375-23c9450c58cd")},
+  {id:2,name:"Garden Stack Burger",cat:"Burgers",price:1150,desc:"Grilled vegetable patty, avocado, crisp greens, herb mayo.",img:U("photo-1520072959219-c595dc870360")},
+  {id:3,name:"Wood-Fired Margherita",cat:"Pizza",price:1650,desc:"San Marzano tomato, fresh mozzarella, basil, wood-fired crust.",img:U("photo-1513104890138-7c749659a591")},
+  {id:4,name:"Pepperoni Feast Pizza",cat:"Pizza",price:1950,desc:"Loaded pepperoni, mozzarella, oregano, slow tomato base.",img:U("photo-1628840042765-356cda07504e")},
+  {id:5,name:"Rainbow Buddha Bowl",cat:"Healthy",price:1250,desc:"Quinoa, roasted vegetables, chickpeas, greens, tahini dressing.",img:U("photo-1512621776951-a57141f2eefd")},
+  {id:6,name:"Grilled Chicken Salad",cat:"Healthy",price:1350,desc:"Char-grilled chicken, garden greens, feta, lemon vinaigrette.",img:U("photo-1546069901-ba9599a7e63c")},
+  {id:7,name:"Basque Cheesecake",cat:"Desserts",price:850,desc:"Caramelised top, creamy centre, seasonal berry compote.",img:U("photo-1533134242443-d4fd215305ad")},
+  {id:8,name:"Chocolate Lava Cake",cat:"Desserts",price:750,desc:"Warm molten-centre chocolate cake with vanilla cream.",img:U("photo-1551024506-0bccd828d307")},
+  {id:9,name:"Cold Brew Coffee",cat:"Drinks",price:550,desc:"18-hour steeped cold brew over ice, smooth and bold.",img:U("photo-1517701604599-bb29b565090c")},
+  {id:10,name:"Fresh Mint Lemonade",cat:"Drinks",price:450,desc:"Hand-pressed lemons, fresh mint, lightly sparkling.",img:U("photo-1621506289937-a8e4df240d0b")},
+  {id:11,name:"Creamy Alfredo Pasta",cat:"Pizza",price:1550,desc:"Fettuccine in parmesan cream with grilled chicken strips.",img:U("photo-1621996346565-e3dbc646d9a9")},
+  {id:12,name:"Berry Smoothie",cat:"Drinks",price:650,desc:"Mixed berries, yoghurt and honey, blended thick.",img:U("photo-1505252585461-04db1eb84625")}
+];
+const fmt = (n) => "PKR " + Math.round(n).toLocaleString("en-US");
+let cart = {}; let promoApplied = false;
+function renderMenu(filter="All"){
+  const items = menu.filter(m => filter==="All" || m.cat===filter);
+  document.getElementById("menuGrid").innerHTML = items.map(m =>
+    `<article class="mcard"><img src="${m.img}" alt="${m.name}" loading="lazy"><div class="mc-body"><h3>${m.name}</h3><p>${m.desc}</p><div class="row"><span class="price">${fmt(m.price)}</span><button class="add-btn" type="button" onclick="addToCart(${m.id})">Add +</button></div></div></article>`
+  ).join("");
+}
+function addToCart(id){ cart[id] = (cart[id]||0) + 1; renderCart(); }
+function changeQty(id,delta){ cart[id] = (cart[id]||0) + delta; if(cart[id] <= 0) delete cart[id]; renderCart(); }
+function renderCart(){
+  const box = document.getElementById("cartItems");
+  const ids = Object.keys(cart);
+  if(!ids.length){
+    box.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Add a dish to get started.</p>';
+  } else {
+    box.innerHTML = ids.map(id => {
+      const m = menu.find(x => x.id == id);
+      return `<div class="cart-item"><span><strong>${m.name}</strong><br><small style="color:var(--muted)">${fmt(m.price)} each</small></span>
+      <span class="qty"><button type="button" onclick="changeQty(${m.id},-1)" aria-label="Remove one">−</button><strong>${cart[id]}</strong><button type="button" onclick="changeQty(${m.id},1)" aria-label="Add one">+</button></span>
+      <strong>${fmt(m.price * cart[id])}</strong></div>`;
+    }).join("");
+  }
+  const subtotal = ids.reduce((s,id) => s + menu.find(x => x.id == id).price * cart[id], 0);
+  const discount = promoApplied ? subtotal * 0.15 : 0;
+  const delivery = subtotal > 0 ? 250 : 0;
+  document.getElementById("subTotal").textContent = fmt(subtotal);
+  document.getElementById("discountRow").style.display = discount ? "flex" : "none";
+  document.getElementById("discountVal").textContent = "− " + fmt(discount);
+  document.getElementById("deliveryVal").textContent = fmt(delivery);
+  document.getElementById("grandTotal").textContent = fmt(subtotal - discount + delivery);
+}
+document.getElementById("filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-btn"); if(!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active"); renderMenu(btn.dataset.filter);
+});
+document.getElementById("promoBtn").addEventListener("click", () => {
+  const code = document.getElementById("promoInput").value.trim().toUpperCase();
+  const msg = document.getElementById("promoMsg");
+  if(code === "WELCOME15"){ promoApplied = true; msg.textContent = "WELCOME15 applied — 15% off your subtotal."; msg.style.color = "#1E7A4C"; }
+  else { promoApplied = false; msg.textContent = "That code is not valid. Try WELCOME15."; msg.style.color = "#C0392B"; }
+  renderCart();
+});
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  if(!Object.keys(cart).length){
+    document.getElementById("promoMsg").textContent = "Add at least one dish before checkout.";
+    document.getElementById("promoMsg").style.color = "#C0392B"; return;
+  }
+  const panel = document.getElementById("orderConfirmed");
+  panel.classList.add("show");
+  const steps = panel.querySelectorAll(".timeline li");
+  steps.forEach((li,i) => { li.classList.remove("done"); setTimeout(() => li.classList.add("done"), 500 * (i + 1)); });
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+renderMenu(); renderCart();
+
+const faqs = [
+  ["How long does setup take?","We build your branded storefront, load your menu with photos and prices, and set up your tables, kitchen and delivery areas. Most single outlets are ready to review within a few working days — you approve everything before it goes live."],
+  ["Which payment methods can I accept?","Cash on delivery and pay-at-counter work from day one. Card, wallet and bank payment providers (such as Stripe, PayPal, JazzCash or Easypaisa where available) are connected to your own merchant account and activated only after proper configuration and testing — we never store raw card details."],
+  ["Do you take commission on my orders?","No. Orders come through your own storefront, so there is no marketplace commission on your sales. You pay your plan subscription and any standard fees charged by your chosen payment provider."],
+  ["Can I manage my own delivery riders?","Yes. Assign orders to your drivers, track delivery status, record cash collected and view earnings. Delivery zones, distance-based fees and minimum order values are configurable per branch."],
+  ["How does QR table ordering work?","Each table gets a unique QR code card you can print. Guests scan it, browse the menu, customise dishes, order and pay from their phone, split the bill, or call a server — no app install needed."],
+  ["Does it integrate with my existing tools?","The platform is built for integrations with payment gateways, accounting software, email and SMS services, maps, and a public API with webhooks. Tell us what you use today and we will confirm the connection route during your demo."],
+  ["What support do I get?","Setup help, menu loading guidance and ongoing support on WhatsApp at +92 320 4783912. Professional and Enterprise plans include priority support."]
+];
+document.getElementById("faqList").innerHTML = faqs.map(f =>
+  `<div class="faq-item"><button class="faq-q" type="button">${f[0]}<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF783F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a">${f[1]}</div></div>`
+).join("");
+document.getElementById("faqList").addEventListener("click", (e) => {
+  const q = e.target.closest(".faq-q"); if(!q) return;
+  q.parentElement.classList.toggle("open");
+});
+
+function setBilling(yearly){
+  document.getElementById("toggleMonthly").classList.toggle("active", !yearly);
+  document.getElementById("toggleYearly").classList.toggle("active", yearly);
+  document.querySelectorAll(".bill-note").forEach(n => n.textContent = yearly ? "Billed yearly · best value" : "Billed monthly · cancel anytime");
+}
+document.getElementById("toggleMonthly").addEventListener("click", () => setBilling(false));
+document.getElementById("toggleYearly").addEventListener("click", () => setBilling(true));
+document.getElementById("burgerBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+</script>
+</body>
+</html>
